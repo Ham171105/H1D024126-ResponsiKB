@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sistem Fuzzy Pola Makan</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <div>
+          <div class="logo-title">FuzzyMakan</div>
+          <div class="logo-sub">Logika Fuzzy Mamdani</div>
+        </div>
+      </div>
+      <div class="header-badge">v1.0 · Sistem Fuzzy</div>
+    </div>
+  </header>
+
+  <main class="main-layout">
+
+    <!-- LEFT: INPUT PANEL -->
+    <section class="input-panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Input <em>Pola Makan</em></h2>
+        <p class="panel-desc">Geser slider sesuai kondisi pola makan Anda. Nilai <strong>0</strong> = sangat buruk/tidak pernah, <strong>10</strong> = sangat baik/selalu.</p>
+      </div>
+
+      <div class="sliders-list">
+
+        <!-- Slider 1 -->
+        <div class="slider-card" data-var="frekuensi_makan">
+          <div class="slider-meta">
+            <div class="slider-info">
+              <span class="slider-icon">🍽️</span>
+              <div>
+                <div class="slider-name">Frekuensi Makan</div>
+                <div class="slider-hint">Seberapa teratur Anda makan per hari</div>
+              </div>
+            </div>
+            <div class="slider-val-wrap">
+              <span class="slider-val" id="val-frekuensi_makan">5</span>
+              <span class="slider-unit">/10</span>
+            </div>
+          </div>
+          <div class="slider-track-wrap">
+            <input type="range" min="0" max="10" step="0.1" value="5"
+                   id="frekuensi_makan"
+                   oninput="updateSlider('frekuensi_makan', this.value)"/>
+            <div class="slider-labels">
+              <span>Tidak teratur</span>
+              <span>Sangat teratur</span>
+            </div>
+          </div>
+          <div class="fuzzy-chips" id="chips-frekuensi_makan">
+            <span class="chip">Rendah: —</span>
+            <span class="chip">Sedang: —</span>
+            <span class="chip">Tinggi: —</span>
+          </div>
+        </div>
+
+        <!-- Slider 2 -->
+        <div class="slider-card" data-var="sayur_buah">
+          <div class="slider-meta">
+            <div class="slider-info">
+              <span class="slider-icon">🥦</span>
+              <div>
+                <div class="slider-name">Sayur & Buah</div>
+                <div class="slider-hint">Frekuensi konsumsi sayur dan buah</div>
+              </div>
+            </div>
+            <div class="slider-val-wrap">
+              <span class="slider-val" id="val-sayur_buah">5</span>
+              <span class="slider-unit">/10</span>
+            </div>
+          </div>
+          <div class="slider-track-wrap">
+            <input type="range" min="0" max="10" step="0.1" value="5"
+                   id="sayur_buah"
+                   oninput="updateSlider('sayur_buah', this.value)"/>
+            <div class="slider-labels">
+              <span>Tidak pernah</span>
+              <span>Selalu</span>
+            </div>
+          </div>
+          <div class="fuzzy-chips" id="chips-sayur_buah">
+            <span class="chip">Rendah: —</span>
+            <span class="chip">Sedang: —</span>
+            <span class="chip">Tinggi: —</span>
+          </div>
+        </div>
+
+        <!-- Slider 3 -->
+        <div class="slider-card" data-var="fast_food">
+          <div class="slider-meta">
+            <div class="slider-info">
+              <span class="slider-icon">🍔</span>
+              <div>
+                <div class="slider-name">Fast Food</div>
+                <div class="slider-hint">Frekuensi konsumsi makanan cepat saji</div>
+              </div>
+            </div>
+            <div class="slider-val-wrap">
+              <span class="slider-val" id="val-fast_food">5</span>
+              <span class="slider-unit">/10</span>
+            </div>
+          </div>
+          <div class="slider-track-wrap">
+            <input type="range" min="0" max="10" step="0.1" value="5"
+                   id="fast_food"
+                   oninput="updateSlider('fast_food', this.value)"/>
+            <div class="slider-labels">
+              <span>Tidak pernah</span>
+              <span>Sangat sering</span>
+            </div>
+          </div>
+          <div class="fuzzy-chips" id="chips-fast_food">
+            <span class="chip">Rendah: —</span>
+            <span class="chip">Sedang: —</span>
+            <span class="chip">Tinggi: —</span>
+          </div>
+        </div>
+
+        <!-- Slider 4 -->
+        <div class="slider-card" data-var="air_putih">
+          <div class="slider-meta">
+            <div class="slider-info">
+              <span class="slider-icon">💧</span>
+              <div>
+                <div class="slider-name">Air Putih</div>
+                <div class="slider-hint">Asupan air putih harian</div>
+              </div>
+            </div>
+            <div class="slider-val-wrap">
+              <span class="slider-val" id="val-air_putih">5</span>
+              <span class="slider-unit">/10</span>
+            </div>
+          </div>
+          <div class="slider-track-wrap">
+            <input type="range" min="0" max="10" step="0.1" value="5"
+                   id="air_putih"
+                   oninput="updateSlider('air_putih', this.value)"/>
+            <div class="slider-labels">
+              <span>Sangat kurang</span>
+              <span>Sangat cukup</span>
+            </div>
+          </div>
+          <div class="fuzzy-chips" id="chips-air_putih">
+            <span class="chip">Rendah: —</span>
+            <span class="chip">Sedang: —</span>
+            <span class="chip">Tinggi: —</span>
+          </div>
+        </div>
+
+        <!-- Slider 5 -->
+        <div class="slider-card" data-var="minuman_manis">
+          <div class="slider-meta">
+            <div class="slider-info">
+              <span class="slider-icon">🧋</span>
+              <div>
+                <div class="slider-name">Minuman Manis</div>
+                <div class="slider-hint">Frekuensi konsumsi minuman manis/soda</div>
+              </div>
+            </div>
+            <div class="slider-val-wrap">
+              <span class="slider-val" id="val-minuman_manis">5</span>
+              <span class="slider-unit">/10</span>
+            </div>
+          </div>
+          <div class="slider-track-wrap">
+            <input type="range" min="0" max="10" step="0.1" value="5"
+                   id="minuman_manis"
+                   oninput="updateSlider('minuman_manis', this.value)"/>
+            <div class="slider-labels">
+              <span>Tidak pernah</span>
+              <span>Sangat sering</span>
+            </div>
+          </div>
+          <div class="fuzzy-chips" id="chips-minuman_manis">
+            <span class="chip">Rendah: —</span>
+            <span class="chip">Sedang: —</span>
+            <span class="chip">Tinggi: —</span>
+          </div>
+        </div>
+
+      </div><!-- end sliders-list -->
+
+      <button class="btn-proses" id="btn-proses" onclick="prosesFuzzy()">
+        <span id="btn-text">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+          Proses Fuzzy Mamdani
+        </span>
+      </button>
+    </section>
+
+    <!-- RIGHT: RESULT PANEL -->
+    <section class="result-panel" id="result-panel">
+
+      <!-- Placeholder -->
+      <div class="result-placeholder" id="result-placeholder">
+        <div class="placeholder-icon">◈</div>
+        <p>Atur slider dan klik<br/><strong>Proses Fuzzy Mamdani</strong><br/>untuk melihat hasil analisis</p>
+      </div>
+
+      <!-- Result Content (hidden initially) -->
+      <div class="result-content hidden" id="result-content">
+
+        <!-- Score Card -->
+        <div class="score-card" id="score-card">
+          <div class="score-label">Nilai Crisp (Defuzzifikasi Centroid)</div>
+          <div class="score-gauge">
+            <svg viewBox="0 0 200 110" class="gauge-svg">
+              <defs>
+                <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#ef4444"/>
+                  <stop offset="40%" stop-color="#f59e0b"/>
+                  <stop offset="100%" stop-color="#22c55e"/>
+                </linearGradient>
+              </defs>
+              <!-- Track -->
+              <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#1e293b" stroke-width="14" stroke-linecap="round"/>
+              <!-- Fill -->
+              <path id="gauge-fill" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#gaugeGrad)" stroke-width="14" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+              <!-- Needle -->
+              <line id="gauge-needle" x1="100" y1="100" x2="100" y2="30" stroke="#fff" stroke-width="2.5" stroke-linecap="round" transform="rotate(-90, 100, 100)"/>
+              <circle cx="100" cy="100" r="5" fill="#fff"/>
+            </svg>
+            <div class="score-number" id="score-number">0</div>
+            <div class="score-max">/100</div>
+          </div>
+          <div class="score-category" id="score-category">—</div>
+        </div>
+
+        <!-- Fuzzy Process Steps -->
+        <div class="process-steps">
+
+          <div class="step-card">
+            <div class="step-head">
+              <span class="step-num">01</span>
+              <div>
+                <div class="step-title">Fuzzifikasi</div>
+                <div class="step-sub">Nilai crisp → Derajat keanggotaan</div>
+              </div>
+            </div>
+            <div class="fuzz-table" id="fuzz-table"></div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-head">
+              <span class="step-num">02</span>
+              <div>
+                <div class="step-title">Inferensi Mamdani</div>
+                <div class="step-sub">Rule aktif (AND=MIN, Agregasi=MAX)</div>
+              </div>
+            </div>
+            <div class="rules-list" id="rules-list"></div>
+            <div class="agregasi-row" id="agregasi-row"></div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-head">
+              <span class="step-num">03</span>
+              <div>
+                <div class="step-title">Defuzzifikasi</div>
+                <div class="step-sub">Metode Centroid → Nilai crisp output</div>
+              </div>
+            </div>
+            <div class="defuzz-result" id="defuzz-result"></div>
+          </div>
+
+        </div>
+
+        <!-- Saran -->
+        <div class="saran-card" id="saran-card">
+          <div class="saran-head">💡 Rekomendasi</div>
+          <div class="saran-list" id="saran-list"></div>
+        </div>
+
+      </div><!-- end result-content -->
+    </section>
+
+  </main>
+
+  <!-- LOADING -->
+  <div class="loading-overlay hidden" id="loading">
+    <div class="loading-inner">
+      <div class="loading-ring"></div>
+      <div class="loading-text">Menghitung Fuzzy...</div>
+    </div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
